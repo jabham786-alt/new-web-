@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="hg_navy">#11172B</color>
+    <color name="hg_blue">#4567ED</color>
+    <color name="hg_violet">#8257E8</color>
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">@color/hg_blue</item>
+        <item name="android:statusBarColor">@color/hg_navy</item>
+        <item name="android:navigationBarColor">@color/hg_navy</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">@color/hg_navy</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>
