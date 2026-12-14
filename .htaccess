@@ -2,6 +2,11 @@ Options -Indexes
 DirectoryIndex index.php
 ErrorDocument 404 /404.php
 
+RewriteEngine On
+# Private administrator gateway; route key lives only in server-side config.local.php.
+RewriteRule ^([a-f0-9]{48})/?$ admin-gateway.php?route=$1&file=index.php [QSA,L]
+RewriteRule ^([a-f0-9]{48})/(.+)$ admin-gateway.php?route=$1&file=$2 [QSA,L]
+
 <FilesMatch "^\.(?!well-known/)">
     Require all denied
 </FilesMatch>
