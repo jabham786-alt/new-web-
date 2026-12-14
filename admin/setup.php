@@ -8,9 +8,9 @@ if(($_SERVER['REQUEST_METHOD']??'')==='POST'){
  $username=trim((string)($_POST['username']??''));$email=strtolower(trim((string)($_POST['email']??'')));$password=(string)($_POST['password']??'');$confirm=(string)($_POST['confirm_password']??'');
  if($expected===''||str_starts_with($expected,'CHANGE_ME_')||!hash_equals($expected,$provided))$error='Setup key is not configured correctly.';
  elseif(!preg_match('/^[A-Za-z0-9_.-]{4,60}$/',$username)||!filter_var($email,FILTER_VALIDATE_EMAIL)||strlen($password)<14||strlen($password)>200||!hash_equals($password,$confirm))$error='Enter valid admin details. Password must be at least 14 characters.';
- else{$s=db()->prepare('INSERT INTO admin_users(username,email,password_hash,created_at) VALUES(:u,:e,:p,NOW())');$s->execute([':u'=>$username,':e'=>$email,':p'=>password_hash($password,PASSWORD_DEFAULT)]);admin_sign_in((int)db()->lastInsertId());redirect_local('/admin/');}
+ else{$s=db()->prepare('INSERT INTO admin_users(username,email,password_hash,created_at) VALUES(:u,:e,:p,NOW())');$s->execute([':u'=>$username,':e'=>$email,':p'=>password_hash($password,PASSWORD_DEFAULT)]);admin_sign_in((int)db()->lastInsertId());redirect_local(admin_url('index.php'));}
 }
-$metaTitle='Admin Setup | Hammad Graphic';$metaDescription='One-time protected administrator setup.';$canonicalPath='/admin/setup.php';$metaRobots='noindex,nofollow';
+$metaTitle='Admin Setup | Hammad Graphic';$metaDescription='One-time protected administrator setup.';$canonicalPath=admin_url('setup.php');$metaRobots='noindex,nofollow';
 require APP_ROOT.'/partials/header.php'; ?>
 <section class="section section-white"><div class="container auth-wrap"><form class="order-form auth-form" method="post">
 <h1>One-time Admin Setup</h1><p class="form-note">Only use this page after adding your private setup key in app/config/config.local.php. This page locks automatically after the first admin is created.</p>
